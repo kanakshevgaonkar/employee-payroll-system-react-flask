@@ -1,0 +1,406 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+  font-family:Arial,sans-serif;
+}
+
+.app{
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:#1e293b;
+    color:white;
+    padding:25px 20px;
+
+    display:flex;
+    flex-direction:column;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:40px;
+    text-align:center;
+    letter-spacing:1px;
+}
+
+.sidebar-menu{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.sidebar-menu li{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:all .3s ease;
+    font-size:16px;
+    font-weight:500;
+}
+
+.sidebar-menu li:hover{
+    background:#2563eb;
+    transform:translateX(6px);
+}
+
+.sidebar-menu svg{
+    font-size:18px;
+}
+
+.logout-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#ef4444;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+.main-content{
+    flex:1;
+    margin-left:250px;
+    background:#f8fafc;
+    min-height:100vh;
+}
+
+.header{
+  background-color:white;
+  padding:20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.header h1{
+  color:midnightblue;
+}
+
+.main-content > div:last-child{
+    padding:20px;
+    width:100%;
+}
+
+.cards{
+    display:flex;
+    gap:25px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.dashboard-card{
+    background:white;
+    width:280px;
+    padding:22px;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+    transition:all .3s ease;
+    cursor:pointer;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 14px 30px rgba(0,0,0,.15);
+}
+
+.card-top{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.card-icon{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:26px;
+}
+
+.dashboard-card h3{
+    color:#6B7280;
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.dashboard-card h1{
+    color:#111827;
+    font-size:34px;
+}
+
+.card-footer{
+    margin-top:20px;
+    color:#9CA3AF;
+    font-size:14px;
+}
+
+.employee-table{
+  border-collapse:collapse;
+  margin-top:20px;
+  background:white;
+  width:100%;
+}
+
+.employee-table th,
+.employee-table td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.employee-table{
+    width:100%;
+    table-layout:fixed;
+}
+
+.employee-table th{
+    background:midnightblue;
+    color:white;
+    padding:16px;
+    font-weight:600;
+}
+
+.employee-table tr:nth-child(even){
+  background:#f8fafc;
+}
+
+.employee-table tr:hover{
+  background:#e2e8f0;
+}
+
+.employee-form{
+  display:flex;
+  gap:15px;
+  margin:20px 0;
+  width:100%;
+}
+
+.employee-form input{
+  flex:1;
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+.employee-form button{
+  background:midnightblue;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:4px;
+  cursor:pointer;
+}
+
+.employee-form button:hover{
+  background:#1e40af;
+}
+
+.employee-table button{
+  background:#dc2626;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:5px;
+  cursor:pointer;
+  margin-right:8px;
+}
+
+.employee-table button:hover{
+  background:#b91c1c;
+}
+
+.search-box{
+  width:100%;
+  padding:12px;
+  margin:15px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+
+.search-box:focus{
+  outline:none;
+  border-color:midnightblue;
+  box-shadow: 0 0 5px rgba(25,25,112.0.3);
+}
+
+select{
+  cursor:pointer;
+}
+
+.sidebar-menu{
+    margin-top:40px;
+}
+
+.logout-btn{
+    margin-top:auto;
+}
+
+/* ---------- Employees Page ---------- */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header h2{
+    font-size:30px;
+    color:#1f2937;
+}
+
+.page-header p{
+    color:#6b7280;
+    margin-top:5px;
+}
+
+.add-btn{
+    background:#2563eb;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+}
+
+.employee-toolbar{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.toolbar-select{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    min-width:180px;
+    background:white;
+}
+
+.form-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+.edit-btn{
+    background:#2563eb !important;
+}
+
+.edit-btn:hover{
+    background:#1d4ed8 !important;
+}
+
+.delete-btn{
+    background:#ef4444 !important;
+}
+
+.delete-btn:hover{
+    background:#dc2626 !important;
+}
+
+.table-card{
+    background:white;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    overflow-x:auto;
+    margin-top:20px;
+}
+
+/* ---------- Login Page ---------- */
+
+.login-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f1f5f9;
+}
+
+.login-card{
+    width:400px;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.login-card h1{
+    text-align:center;
+    color:midnightblue;
+    margin-bottom:10px;
+}
+
+.login-card p{
+    text-align:center;
+    color:#6b7280;
+    margin-bottom:30px;
+}
+
+.login-card input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.login-card button{
+    width:100%;
+    padding:12px;
+    background:midnightblue;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-card button:hover{
+    background:#1e40af;
+}
+
+.error{
+    color:red;
+    margin-bottom:15px;
+    text-align:center;
+}
